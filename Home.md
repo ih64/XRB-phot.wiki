@@ -8,3 +8,55 @@ In the future, we hope to fold in an IR pipeline that will combine dither positi
 
 Additionally, we hope to incorporate data taken with the YALO 1-m telescope + ANDICAM. These data are from 1998 and 1999, and are currently stored on magnetic tapes.  
 
+## Data Organization
+
+There is a lot of data here. Let's describe where it comes from, where it is, and how it got there.
+
+Everything involved in this project is under the directory /net/xrb-archive/usb-data/. Craig set up this space for me to pull old data off hard drives and organize it by object. Along with the fits images on disk, I've also started putting programs that deal with the fits images, and even images that I've pulled off of CD's, here too. In the future, you may choose to reorganize everything to reflect this. For now, though, I'll try to describe how everything is currently arranged so it is understandable, and easier for you to reorganize if you choose to.
+
+### Finding XRB data on SMARTS[1,2,3]
+
+I tried to first systematically understand where the smarts data is on the hard drives before downloading them and working on them. To this end, I slapped together two hack-y programs in the module xrbOpticalAddressBook.py. On the yale computers, this program and all programs are under /net/xrb-archive/usb-data/PROGRAMS/
+
+The programs in xrbOpticalAddressBook.py made output files, which I'v moved to /net/xrb-archive/HARDDRIVEPATHS.
+There you will find YYYYxtb.txt. These files have the paths of any smarts data with yale-03a-0001 as the owner, organized by the year YYYY.
+
+You will also find some .txt files that are named after targets. these list the paths for all the smarts data on the hard drive, organzied by object. To make these, you might do something in IRAF like
+
+```
+heselet @2015xrb.txt $I "OBJECT=='LMCX-3'" > LMCX-3.txt
+heselet @2014xtb.txt $I "OBJECT=='LMCX-3'" > LMCX-3.txt
+heselet @2013xrb.txt $I "OBJECT=='LMCX-3'" > LMCX-3.txt
+heselet @2012xrb.txt $I "OBJECT=='LMCX-3'" > LMCX-3.txt
+```
+and so on
+
+Once you create these OBJECT.txt files, you can start copying data off of the hard drives to /net/xrb-archive/usb-dat/ like this, for example,
+
+```
+!mkdir /net/xrb-archive/usb-data/LMCX-3/
+!mkdir /net/xrb-archive/usb-data/LMCX-3/fitsimages
+imcopy @LMCX-3.txt /net/xrb-archive/usb-data/LMCX-3/fitsimages
+```
+
+After sorting images by object, we can start to sort them further by filter. Let's see that in the next section
+
+### Organization by Object
+
+Under /net/xrb-archive/usb-data/ you will find directories named after targets. These have all the optical fits images I could find for that target (from the hard drives *and* cds). All of these directories have the following substructure
+
++Target
+-----+B
+      /rccd*.fits
+-----+B_aligned
+      /rccd*.align.fits
+-----+V
+      /rccd*.fits
+-----+V_aligned
+      /rccd*.align.fits
+-----+I
+      /rccd*.fits
+-----+I_aligned
+      /rccd*.align.fits
+
+The fits images are subdivided by what filter they were observed in. The data pulled off from disks or cds is are in the B,V, and I filters. the {B,V,I}_align directories contain versions of the images in the {B,V,I} directories that have been aligned to a common coordinate system. More on that later.
