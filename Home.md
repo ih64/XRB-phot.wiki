@@ -45,18 +45,18 @@ After sorting images by object, we can start to sort them further by filter. Let
 
 Under /net/xrb-archive/usb-data/ you will find directories named after targets. These have all the optical fits images I could find for that target (from the hard drives *and* cds). All of these directories have the following substructure
 
-+Target
------+B
-      /rccd*.fits
------+B_aligned
-      /rccd*.align.fits
------+V
-      /rccd*.fits
------+V_aligned
-      /rccd*.align.fits
------+I
-      /rccd*.fits
------+I_aligned
-      /rccd*.align.fits
++Target  
+-----+B  
+      /rccd*.fits  
+-----+B_aligned  
+      /rccd*.align.fits  
+-----+V  
+      /rccd*.fits  
+-----+V_aligned  
+      /rccd*.align.fits  
+-----+I  
+      /rccd*.fits  
+-----+I_aligned  
+      /rccd*.align.fits  
 
 The fits images are subdivided by what filter they were observed in. The data pulled off from disks or cds is are in the B,V, and I filters. the {B,V,I}_align directories contain versions of the images in the {B,V,I} directories that have been aligned to a common coordinate system. More on that later.
