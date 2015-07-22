@@ -21,7 +21,7 @@ I tried to first systematically understand where the smarts data is on the hard 
 The programs in xrbOpticalAddressBook.py made output files, which I'v moved to /net/xrb-archive/HARDDRIVEPATHS.
 There you will find YYYYxtb.txt. These files have the paths of any smarts data with yale-03a-0001 as the owner, organized by the year YYYY.
 
-You will also find some .txt files that are named after targets. these list the paths for all the smarts data on the hard drive, organzied by object. To make these, you might do something in IRAF like
+You will also find some .txt files that are named after targets. these list the paths for all the smarts data on the hard drive, organized by object. To make these, you might do something in IRAF like
 
 ```
 heselet @2015xrb.txt $I "OBJECT=='LMCX-3'" > LMCX-3.txt
@@ -38,6 +38,8 @@ Once you create these OBJECT.txt files, you can start copying data off of the ha
 !mkdir /net/xrb-archive/usb-data/LMCX-3/fitsimages
 imcopy @LMCX-3.txt /net/xrb-archive/usb-data/LMCX-3/fitsimages
 ```
+
+Another cool file in there is objects_by_year.txt. It breaks down the observations by year by object by filter.
 
 After sorting images by object, we can start to sort them further by filter. Let's see that in the next section
 
@@ -73,6 +75,8 @@ move @V.lis V/
 move @I.lis I/
 delete *.lis
 ```
+
+In the next session, we will discuss what to do with the {B,V,I}_align directories in the next section.
 
 ## Aligning Images
 
