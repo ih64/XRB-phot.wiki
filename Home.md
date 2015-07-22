@@ -54,3 +54,18 @@ Under /net/xrb-archive/usb-data/ you will find directories named after targets. 
 -----+I_aligned  
 
 The fits images are subdivided by what filter they were observed in. The data pulled off from disks or cds is are in the B,V, and I filters. the {B,V,I}_align directories contain versions of the images in the {B,V,I} directories that have been aligned to a common coordinate system. More on that later.
+
+To sort the fits images into their filter directories, you might do something like this
+
+```
+!mkdir B/
+!mkdir V/
+!mkdir I/
+hselect *.fits $I "CCDFLTID=='B'" > B.lis
+hselect *.fits $I "CCDFLTID=='V'" > V.lis
+hselect *.fits $I "CCDFLTID=='I'" > I.lis
+move @B.lis B/
+move @V.lis V/
+move @I.lis I/
+delete *.lis
+```
