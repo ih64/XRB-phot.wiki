@@ -8,7 +8,7 @@ In the future, we hope to fold in an IR pipeline that will combine dither positi
 
 Additionally, we hope to incorporate data taken with the YALO 1-m telescope + ANDICAM. These data are from 1998 and 1999, and are currently stored on magnetic tapes.  
 
-## Data Organization
+## Finding and Organizing Data
 
 There is a lot of data here. Let's describe where it comes from, where it is, and how it got there.
 
@@ -41,6 +41,10 @@ imcopy @LMCX-3.txt /net/xrb-archive/usb-data/LMCX-3/fitsimages
 
 After sorting images by object, we can start to sort them further by filter. Let's see that in the next section
 
+### Getting Data off CD's
+
+This is much easier to do, because Suzanne has already done the heavy lifting. She organized SMARTS data from 2003-2010 by object on CD. Find them in a binder and stick the CD's in your computer. You will have to look under /media/disk or /media/K3b\ data\ project/ to see the data that is on the disk. From there, you copy the data over to the target directory under /net/xrb-archive/usb-data/ you set up in the step above.
+
 ### Organization by Object
 
 Under /net/xrb-archive/usb-data/ you will find directories named after targets. These have all the optical fits images I could find for that target (from the hard drives *and* cds). All of these directories have the following substructure
@@ -69,3 +73,6 @@ move @V.lis V/
 move @I.lis I/
 delete *.lis
 ```
+
+## Aligning Images
+
