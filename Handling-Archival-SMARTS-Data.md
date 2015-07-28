@@ -58,9 +58,10 @@ Under /net/xrb-archive/usb-data/ you will find directories named after targets. 
 
 The fits images are subdivided by what filter they were observed in. The data pulled off from disks or cds is are in the B,V, and I filters. the {B,V,I}_align directories contain versions of the images in the {B,V,I} directories that have been aligned to a common coordinate system. More on that later.
 
-To sort the fits images into their filter directories, you might do something like this
+To sort the fits images into their filter directories, you might do something like this in IRAF
 
 ```
+cd /net/xrb-archive/usb-data/TARGET/fitsimages/
 !mkdir B/
 !mkdir V/
 !mkdir I/
@@ -72,6 +73,7 @@ move @V.lis V/
 move @I.lis I/
 delete *.lis
 ```
+
 ### Caveats
 Although it is not common, some objects also have observations in the R band. In this case, you will also find R and R_align directories under their target directory.
 
