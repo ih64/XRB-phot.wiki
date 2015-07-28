@@ -29,7 +29,7 @@ To check for this, you can open up an xgterm window and ds9, start up IRAF, and 
 cl> imexamine rccdyymmdd.seqnum.fits
 ```
 
-and hover your cursor in ds9 and press 'r' on your keyboard. A graphics terminal will open up showing a radial profile, and in the bottom right corner of the graphics terminal you will see three numbers, which are measures of the fwhm in units of pixels, done with three different algorithms. If the fwhm is around 3.2 or lower, you are probably good to go. 
+your mouse cursor will turn into a blinking black disk. hover the cursor in ds9 over a star, and press 'r' on your keyboard. A graphics terminal will open up showing a radial profile, and in the bottom right corner of the graphics terminal you will see three numbers. These three numbers are measures of the fwhm in units of pixels, done with three different algorithms. If the fwhm is around 3.2 or lower, you are probably good to go. 
 
 Now you are ready to align the images. For the sake of argument, lets suppose you looked at the image named 'rccd.myimage.fits', which was taken in the I band, and thought it would work well as the reference image. Back in your Ipython terminal, do the following commands to align the other I band images to this one.
 
