@@ -14,19 +14,19 @@ There you will find YYYYxtb.txt. These files have the paths of any smarts data w
 You will also find some .txt files that are named after targets. these list the paths for all the smarts data on the hard drive, organized by object. To make these, you might do something in IRAF like
 
 ```
-heselet @2015xrb.txt $I "OBJECT=='LMCX-3'" > LMCX-3.txt
-heselet @2014xtb.txt $I "OBJECT=='LMCX-3'" > LMCX-3.txt
-heselet @2013xrb.txt $I "OBJECT=='LMCX-3'" > LMCX-3.txt
-heselet @2012xrb.txt $I "OBJECT=='LMCX-3'" > LMCX-3.txt
+ecl> heselet @2015xrb.txt $I "OBJECT=='LMCX-3'" > LMCX-3.txt
+ecl> heselet @2014xtb.txt $I "OBJECT=='LMCX-3'" > LMCX-3.txt
+ecl> heselet @2013xrb.txt $I "OBJECT=='LMCX-3'" > LMCX-3.txt
+ecl> heselet @2012xrb.txt $I "OBJECT=='LMCX-3'" > LMCX-3.txt
 ```
 and so on
 
 Once you create these OBJECT.txt files, you can start copying data off of the hard drives to /net/xrb-archive/usb-data/ like this, for example,
 
 ```
-!mkdir /net/xrb-archive/usb-data/LMCX-3/
-!mkdir /net/xrb-archive/usb-data/LMCX-3/fitsimages
-imcopy @LMCX-3.txt /net/xrb-archive/usb-data/LMCX-3/fitsimages
+ecl> !mkdir /net/xrb-archive/usb-data/LMCX-3/
+ecl> !mkdir /net/xrb-archive/usb-data/LMCX-3/fitsimages
+ecl> imcopy @LMCX-3.txt /net/xrb-archive/usb-data/LMCX-3/fitsimages
 ```
 
 Another cool file in there is objects_by_year.txt. It breaks down the observations by year by object by filter.
@@ -61,17 +61,17 @@ The fits images are subdivided by what filter they were observed in. The data pu
 To sort the fits images into their filter directories, you might do something like this in IRAF
 
 ```
-cd /net/xrb-archive/usb-data/TARGET/fitsimages/
-!mkdir B/
-!mkdir V/
-!mkdir I/
-hselect *.fits $I "CCDFLTID=='B'" > B.lis
-hselect *.fits $I "CCDFLTID=='V'" > V.lis
-hselect *.fits $I "CCDFLTID=='I'" > I.lis
-move @B.lis B/
-move @V.lis V/
-move @I.lis I/
-delete *.lis
+ecl> cd /net/xrb-archive/usb-data/TARGET/fitsimages/
+ecl> !mkdir B/
+ecl> !mkdir V/
+ecl> !mkdir I/
+ecl> hselect *.fits $I "CCDFLTID=='B'" > B.lis
+ecl> hselect *.fits $I "CCDFLTID=='V'" > V.lis
+ecl> hselect *.fits $I "CCDFLTID=='I'" > I.lis
+ecl> move @B.lis B/
+ecl> move @V.lis V/
+ecl> move @I.lis I/
+ecl> delete *.lis
 ```
 
 ### Caveats
