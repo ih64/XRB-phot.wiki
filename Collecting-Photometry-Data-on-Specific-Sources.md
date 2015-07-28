@@ -1,0 +1,38 @@
+#Mining .als Files
+
+For every rccdYYMMDD.xxxx.align.fits image that was successfully processed by daophot and allstar, an sister file rccdYYMMDD.xxxx.align.fits.als is created. The .als file is an ascii file which contains photometry data for every point source that was identified. The first two lines of the als file contain information about the parameters allstar used (fwhm, low pixel value threshold, etc). The third line is blank, and all preceding lines there after contain information for each fitted star.  For each fitted star it lists a running ID number, x, y, magnitude, error, local sky value, number of fitting iterations, chi, and "sharp".
+
+In this page, we will discuss how to read through the .als files and extract photometry data for particular sources we are interested in, like the X-Ray Binary and comparison stars.
+
+## Finding the stars you care about
+
+If you recall, in past steps we took great care to align all the images to a common pixel coordinate system. This will pay off big time here. To find the stars we are interested in, in all of the .als files, we need only to identify its x,y pixel coordinates in one of the aligned images. since all of the images are aligned, these coordinates will specify the position of the star in *every aligned image*. 
+
+to make the coordinate list for photometry, you might do something like this.
+start up xgterm, ds9, and IRAF. Then type 
+
+```
+ecl> imexamine rccdYYMMDD.xxxx.align.fits > photcoords.lis
+```
+
+to display the image in ds9. your cursor will turn to a blinking black disk. hover your cursor over the xrb in the field, and press 'x'. repeat for the rest of the stars in the field your are interested in. once you are done press 'q' on your keyboard. if you look in your current working directory, you should find the ascii file 'photcoords.lis'. open it up in a text editor and have a look to ensure the x and y coordinates are in the first and second column. additionally, ensure there is no other junk in the header of the file. sometimes you will see a line with "z1=, z2=" if you clicked in the image when you had imexamine running. remove it.
+
+if you need to copy a version of photcoords.lis to the directory where the .als files are currently stored.
+
+now start up IPython and do the following
+
+```python
+cd /net/xrb-archive/usb-data/PROGRAMS
+import xrbOpticalReduction
+import glob
+```
+
+now change directory to the place where the .als files live and the photcoords.lis file lives, and take note of the filter of the data you are reducing. a typical command sequence to crate an I band photometry data frame is listed below.
+
+```python
+filelist=sorted(glob.glob('*.als'))
+photdf=xrbOpticalReduction.(filelist,'I',photcoords='photcoords.lis',pickle=True,csv=True)
+```
+
+This will save the photometry dataframe to the variable photdf. It will also save the files 'photdf.pkl' and 'photdf.csv' to disk in your current working directory. these are pickled and comma seperated value files of photdf, respectively. if you dont want to save these to disk, specify pickle=False and/or csv=False in the function call above, instead.
+
