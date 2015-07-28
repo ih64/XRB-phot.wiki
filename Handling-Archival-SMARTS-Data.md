@@ -9,7 +9,7 @@ Everything involved in this project is under the directory /net/xrb-archive/usb-
 I tried to first systematically understand where the smarts data is on the hard drives before downloading them and working on them. To this end, I slapped together two hack-y programs in the module xrbOpticalAddressBook.py. On the yale computers, this program and all programs are under /net/xrb-archive/usb-data/PROGRAMS/
 
 The programs in xrbOpticalAddressBook.py made output files, which I'v moved to /net/xrb-archive/HARDDRIVEPATHS.
-There you will find YYYYxtb.txt. These files have the paths of any smarts data with yale-03a-0001 as the owner, organized by the year YYYY.
+There you will find YYYYxtb.txt. These files have the paths of any smarts data with YALE-03A-0001 as the owner, organized by the year YYYY.
 
 You will also find some .txt files that are named after targets. these list the paths for all the smarts data on the hard drive, organized by object. To make these, you might do something in IRAF like
 
@@ -21,7 +21,7 @@ heselet @2012xrb.txt $I "OBJECT=='LMCX-3'" > LMCX-3.txt
 ```
 and so on
 
-Once you create these OBJECT.txt files, you can start copying data off of the hard drives to /net/xrb-archive/usb-dat/ like this, for example,
+Once you create these OBJECT.txt files, you can start copying data off of the hard drives to /net/xrb-archive/usb-data/ like this, for example,
 
 ```
 !mkdir /net/xrb-archive/usb-data/LMCX-3/
@@ -31,11 +31,18 @@ imcopy @LMCX-3.txt /net/xrb-archive/usb-data/LMCX-3/fitsimages
 
 Another cool file in there is objects_by_year.txt. It breaks down the observations by year by object by filter.
 
-After sorting images by object, we can start to sort them further by filter. Let's see that in the next section
+After sorting images by object, we can start to sort them further by filter. Let's see that in a later section.
 
 ## Getting Data off CD's
 
-This is much easier to do, because Suzanne has already done the heavy lifting. She organized SMARTS data from 2003-2010 by object on CD. Find them in a binder and stick the CD's in your computer. You will have to look under /media/disk or /media/K3b\ data\ project/ to see the data that is on the disk. From there, you copy the data over to the target directory under /net/xrb-archive/usb-data/ you set up in the step above.
+This is much easier to do, because Suzanne has already done the heavy lifting. She organized SMARTS data from 2003-2010 by object on CD. Find them in a binder and stick the CD's in your computer. You will have to look under /media/disk or /media/K3b\ data\ project/ to see the data that is on the disk, depending on the type of CD. From there, you copy the data over to the target directory under /net/xrb-archive/usb-data/ you set up in the step above. I would recommend you don't change directory to /media/disk/ or /media/K3B\ data\ project/, because this has lead to problems ejecting and unmounting the disk. Instead, do something like this
+
+```shell
+cd ~
+rsync --ignore-existing /media/disk/ccdTargetdata/*.fits /net/xrb-archive/usb-data/Target/fitsimages/
+```
+
+this will ensure you are not in the directory /media/, and will ensure you don't spend time overwritting data you have already downloaded from hard drives.
 
 ## Organization by Object
 
