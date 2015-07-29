@@ -16,8 +16,7 @@ For example, the psfcoords.lis file for AqlX-1/fitsimages/R_align looks like thi
  502.00  508.00 8408.79
  317.00  431.00  10306.
 ```
-the first two colummns are x and y pixel values. the third value is some crap from imexamine. it turns out it doesnt matter what it is, as long as the first two columns are x y values separated by a space.
-
+the first two colummns are x and y pixel values. the third value is some crap from imexamine. it turns out it doesnt matter what it is, as long as the first two columns are x y values separated by a space.  
 3. prepare a coordinate file with the x y pixels of coordinates of the science target and any other stars you want to extract photometric data for. use the same procedure here as the procedure to create the psfcoords.lis file above.
 
 #Processing Aligned Images with DAOPHOT and ALLSTAR
