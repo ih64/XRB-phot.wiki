@@ -1,4 +1,4 @@
-#Intro ??
+#Pre-photometry Steps
 
 before we get started we with doing photometry, we need to do a few things.
 
