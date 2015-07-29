@@ -4,12 +4,10 @@ before we get started we with doing photometry, we need to do a few things.
 
 1. Make sure you aligned the images. For example, if you are going to work on the R filter for AqlX-1, check the directory /net/xrb-archive/usb-data/AqlX-1/fitsimages/R_align/ to make sure the aligned images live there, and are indeed aligned.
 2. Prepare a coordinate list with the x,y pixel coordinates for stars to measure the full width half max. Open up a few of the aligned images until you find one with good seeing and low moon brightness. record the x,y coordinates of several bright, isolated stars, and call the file psfcoords.lis. You can do this with imexamine in IRAF + DS9 by doing something like this
-
 ```shell
 ecl> imexamine rccd130619.0050.align.fits > psfcoords.lis
 ```
 and then hovering your cursor in DS9 and pressing 'x' on your keyboard. Then open up psfcoords.lis in a text editor to ensure the first line **DOES NOT** have a line that looks like "z1=245., z2=23321.". If it does, delete it and save your psfcoords.lis file. 
-
 For example, the psfcoords.lis file for AqlX-1/fitsimages/R_align looks like this
 
 ```shell
@@ -18,9 +16,7 @@ For example, the psfcoords.lis file for AqlX-1/fitsimages/R_align looks like thi
  502.00  508.00 8408.79
  317.00  431.00  10306.
 ```
-
 the first two colummns are x and y pixel values. the third value is some crap from imexamine. it turns out it doesnt matter what it is, as long as the first two columns are x y values separated by a space. 
-
 3. prepare a coordinate file with the x y pixels of coordinates of the science target and any other stars you want to extract photometric data for. use the same procedure here as the procedure to create the psfcoords.lis file above.
 
 #Processing Aligned Images with DAOPHOT and ALLSTAR
@@ -47,6 +43,7 @@ Finally, the last line executes the program which will do the psf photometry.
 After you execute this command, you will notice the IRAF graphics terminal will pop up and show you some stuff about the image the program is currently reducing. It isn't particularly important. In fact, I tried to turn it off, but to no avail. If you want to amuse yourself you can look at this window as the program iterates from image to image, to check that the FWHM is coming out to reasonable numbers. 
 
 Back in your terminal, you will notice a whole bunch of crap happening. The upshot of this all, is that for every image specified in the variable 'filelist', the program does the following. 
+
 1. measures the average fwhm of the image using the stars in the psfcoords.lis file  
 2. finds all the stars in the image it can by convolving gaussians with the fwhm you specified  
 3. does some intermediary crap like aperture photometry and generating a PSF from the image  
