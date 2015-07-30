@@ -1,10 +1,16 @@
-#Pre-photometry Steps
+#Measuring Magnitudes of Many Stars
+
+In the previous section, we aligned all of the images to a common pixel coordinate system. In this section, we will build upon that by using DAOPHOT and ALLSTAR to measure the magnitudes of all the stars we can find in an image, and then look up sources of interest by their pixel coordinates.
+
+Before we do this there are a two files we must prepare. These files indicate important stars to DAOPHOT, ALLSTAR, and the program which looks up stars by their coordinates.
+
+#Picking PSF and Photometry Stars In The Field
 
 before we get started we with doing photometry, we need to do a few things.
 
 1. Make sure you aligned the images. For example, if you are going to work on the R filter for AqlX-1, check the directory /net/xrb-archive/usb-data/AqlX-1/fitsimages/R_align/ to make sure the aligned images live there, and are indeed aligned.
-2. Prepare a coordinate list with the x,y pixel coordinates for stars to measure the full width half max. Open up a few of the aligned images until you find one with good seeing and low moon brightness. record the x,y coordinates of several bright, isolated stars, and call the file psfcoords.lis. You can do this with imexamine in IRAF + DS9 by doing ```ecl> imexamine rccd130619.0050.align.fits > psfcoords.lis``` and then hovering your cursor in DS9 and pressing 'x' on your keyboard.  
-3. prepare a coordinate file with the x y pixels of coordinates of the science target and any other stars you want to extract photometric data for. use the same procedure here as the procedure to create the psfcoords.lis file above.
+2. Prepare a coordinate list with the x,y pixel coordinates for stars to measure the full width half max. Open up a few of the aligned images until you find one with good seeing and low moon brightness. record the x,y coordinates of several bright, isolated stars, and call the file psfcoords.lis. You can do this with imexamine in IRAF + DS9 by doing ```ecl> imexamine rccd130619.0050.align.fits > psfcoords.lis``` and then hovering your cursor in DS9 and pressing 'x' on your keyboard. It is necessary to do this because DAOPHOT requires *a priori* information about the image, like the full width at half max, so it can do its job effectively. Because the images are aligned, when we specify the coordinates for a star in one image, we are also specifying the coordinates for that star in *all images*.
+3. prepare a coordinate file with the x y pixels of coordinates of the science target and any other stars you want to extract photometric data for. use the same procedure here as the procedure to create the psfcoords.lis file above. If you later change your mind about the comparison stars you want to use, it is possible to use a different photcoods.lis file later on to read the output of all the psf photometry (this is discussed in greater detail in the next page in this wiki). Even so, you should pick a few stars now. Reading their magnitudes does not slow the program down much, and you can use the data from these stars to characterize how good of a job the PSF photometry did.
 4. open up psfcoords.lis and photcoords.lis in a text editor to ensure the first line **DOES NOT** have a line that looks like "z1=245., z2=23321.". If it does, delete it and save the file. 
 For example, the photcoords.lis file for AqlX-1/fitsimages/R_align looks like this
 
@@ -20,7 +26,7 @@ For comparison, an image with good seeing is below, with some good choices for p
 
 ![typical psf stars](https://github.com/ih64/XRB-phot/blob/master/tutorial_images/psfstars.png)
 
-#Processing Aligned Images with DAOPHOT and ALLSTAR
+#Running The Photometry Pipeline
 
 Now we are ready to do some psf photometry on these images. I made a python wrapper that will do this all for you. It takes hella long to run though, about 1 minute an image. I highly recommend you do this on one of the department workhorse computers, like turtle, tortoise, esca, etc. Before I go into any further detail, I want to put out the disclaimer that the following discussion is not comprehensive. To have a fuller understanding of how these programs look, you can look at the source code in this git repository. I've taken great care to document every function, and describe each step with comments.
 
