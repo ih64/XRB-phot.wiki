@@ -42,6 +42,8 @@ Finally, the last line executes the program which will do the psf photometry.
 
 After you execute this command, you will notice the IRAF graphics terminal will pop up and show you some stuff about the image the program is currently reducing. It isn't particularly important. In fact, I tried to turn it off, but to no avail. If you want to amuse yourself you can look at this window as the program iterates from image to image, to check that the FWHM is coming out to reasonable numbers. 
 
+![IRAF graphics terminal showing avg fwhm](https://github.com/ih64/XRB-phot/blob/master/tutorial_images/avgpsf.png)
+
 Back in your terminal, you will notice a whole bunch of crap happening. The upshot of this all, is that for every image specified in the variable 'filelist', the program does the following. 
 
 1. measures the average fwhm of the image using the stars in the psfcoords.lis file  
@@ -49,6 +51,10 @@ Back in your terminal, you will notice a whole bunch of crap happening. The upsh
 3. does some intermediary crap like aperture photometry and generating a PSF from the image  
 4. does PSF photometry on *all* the stars it is able to accurately fit a psf to. This can take a few iterations on the image (usually about 10) as the underlying program, ALLSTAR, simultaneously fits the stars it finds, removes the stars whose fits converged from the image, then goes through the image again. This helps deal with blended stars etc.  
 5. finally, it looks up the stars whose coordinates you specified in the photcoords.lis file, extracts their photometry data, and stores it.
+
+![daophot is preparing to run](https://github.com/ih64/XRB-phot/blob/master/tutorial_images/daophot.png)
+
+![psf photometry is being run by the program allstar](https://github.com/ih64/XRB-phot/blob/master/tutorial_images/allstar.png)
 
 when the program finishes iterating over every image, it returns a pandas data frame to that contains one row for every image it was able to reduce. the columns will be for information on the image, like observation date and airmass, as well as data from the psf photometry, like the magnitude and sky brightness for each star in the photcoords.lis file, and meta data like the chi square for the psf fit for these stars as well.
 
