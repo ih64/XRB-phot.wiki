@@ -16,6 +16,10 @@ For example, the photcoords.lis file for AqlX-1/fitsimages/R_align looks like th
 ```
 the first two colummns are x and y pixel values. the third value is some crap from imexamine. it turns out it doesnt matter what it is, as long as the first two columns are x y values separated by a space. Additionally, there is a step in a later program that will read the photcoords.lis file. Currently, the program is hardcoded to expect three columns. The third column is disregarded. However, if there is no text in the third column it will cause the program to crash. For this reason, **it is necessary for photcoords.lis to have a third column, even if you just populate it with junk.**
 
+For comparison, an image with good seeing is below, with some good choices for psf stars highlighted by green circles.
+
+![typical psf stars](https://github.com/ih64/XRB-phot/blob/master/tutorial_images/psfstars.png)
+
 #Processing Aligned Images with DAOPHOT and ALLSTAR
 
 Now we are ready to do some psf photometry on these images. I made a python wrapper that will do this all for you. It takes hella long to run though, about 1 minute an image. I highly recommend you do this on one of the department workhorse computers, like turtle, tortoise, esca, etc. Before I go into any further detail, I want to put out the disclaimer that the following discussion is not comprehensive. To have a fuller understanding of how these programs look, you can look at the source code in this git repository. I've taken great care to document every function, and describe each step with comments.
