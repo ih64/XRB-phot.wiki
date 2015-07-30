@@ -18,7 +18,7 @@ the first two colummns are x and y pixel values. the third value is some crap fr
 
 #Processing Aligned Images with DAOPHOT and ALLSTAR
 
-Now we are ready to do some psf photometry on these images. I made a python wrapper that will do this all for you. It takes hella long to run though, about 1 minute an image. I highly recommend you do this on one of the department workhorse computers, like turtle, tortoise, esca, etc.
+Now we are ready to do some psf photometry on these images. I made a python wrapper that will do this all for you. It takes hella long to run though, about 1 minute an image. I highly recommend you do this on one of the department workhorse computers, like turtle, tortoise, esca, etc. Before I go into any further detail, I want to put out the disclaimer that the following discussion is not comprehensive. To have a fuller understanding of how these programs look, you can look at the source code in this git repository. I've taken great care to document every function, and describe each step with comments.
 
 First, start up IPython. Then follow along with the steps below. The example below is if we were doing PSF photometry for AqlX-1 R band data, but you can swap out the target and filter to do photometry for other targets and filters as you like
 
