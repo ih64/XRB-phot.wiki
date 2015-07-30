@@ -3,12 +3,10 @@
 before we get started we with doing photometry, we need to do a few things.
 
 1. Make sure you aligned the images. For example, if you are going to work on the R filter for AqlX-1, check the directory /net/xrb-archive/usb-data/AqlX-1/fitsimages/R_align/ to make sure the aligned images live there, and are indeed aligned.
-2. Prepare a coordinate list with the x,y pixel coordinates for stars to measure the full width half max. Open up a few of the aligned images until you find one with good seeing and low moon brightness. record the x,y coordinates of several bright, isolated stars, and call the file psfcoords.lis. You can do this with imexamine in IRAF + DS9 by doing something like this
-```shell
-ecl> imexamine rccd130619.0050.align.fits > psfcoords.lis
-```
-and then hovering your cursor in DS9 and pressing 'x' on your keyboard. Then open up psfcoords.lis in a text editor to ensure the first line **DOES NOT** have a line that looks like "z1=245., z2=23321.". If it does, delete it and save your psfcoords.lis file. 
-For example, the psfcoords.lis file for AqlX-1/fitsimages/R_align looks like this
+2. Prepare a coordinate list with the x,y pixel coordinates for stars to measure the full width half max. Open up a few of the aligned images until you find one with good seeing and low moon brightness. record the x,y coordinates of several bright, isolated stars, and call the file psfcoords.lis. You can do this with imexamine in IRAF + DS9 by doing something this ```ecl> imexamine rccd130619.0050.align.fits > psfcoords.lis``` and then hovering your cursor in DS9 and pressing 'x' on your keyboard.  
+3. prepare a coordinate file with the x y pixels of coordinates of the science target and any other stars you want to extract photometric data for. use the same procedure here as the procedure to create the psfcoords.lis file above.
+4. open up psfcoords.lis and photcoords.lis in a text editor to ensure the first line **DOES NOT** have a line that looks like "z1=245., z2=23321.". If it does, delete it and save the file. 
+For example, the photcoords.lis file for AqlX-1/fitsimages/R_align looks like this
 
 ```shell
  bash-4.1$ cat /net/xrb-archive/usb-data/AqlX-1/fitsimages/R_align/photcoords.lis
@@ -16,14 +14,13 @@ For example, the psfcoords.lis file for AqlX-1/fitsimages/R_align looks like thi
  502.00  508.00 8408.79
  317.00  431.00  10306.
 ```
-the first two colummns are x and y pixel values. the third value is some crap from imexamine. it turns out it doesnt matter what it is, as long as the first two columns are x y values separated by a space.  
-3. prepare a coordinate file with the x y pixels of coordinates of the science target and any other stars you want to extract photometric data for. use the same procedure here as the procedure to create the psfcoords.lis file above.
+the first two colummns are x and y pixel values. the third value is some crap from imexamine. it turns out it doesnt matter what it is, as long as the first two columns are x y values separated by a space. Additionally, there is a step in a later program that will read the photcoords.lis file. Currently, the program is hardcoded to expect three columns. The third column is disregarded. However, if there is no text in the third column it will cause the program to crash. For this reason, **it is necessary for photcoords.lis to have a third column, even if you just populate it with junk.**
 
 #Processing Aligned Images with DAOPHOT and ALLSTAR
 
 Now we are ready to do some psf photometry on these images. I made a python wrapper that will do this all for you. It takes hella long to run though, about 1 minute an image. I highly recommend you do this on one of the department workhorse computers, like turtle, tortoise, esca, etc.
 
-First, start up IPython. Then follow along with the steps below. The example below is if we were doing PSF photometry for AqlX-1 R band data, but you can swap out the target and filter to do photometry for other targets and filters
+First, start up IPython. Then follow along with the steps below. The example below is if we were doing PSF photometry for AqlX-1 R band data, but you can swap out the target and filter to do photometry for other targets and filters as you like
 
 ```python
 import glob
@@ -47,16 +44,14 @@ After you execute this command, you will notice the IRAF graphics terminal will 
 Back in your terminal, you will notice a whole bunch of crap happening. The upshot of this all, is that for every image specified in the variable 'filelist', the program does the following. 
 
 1. measures the average fwhm of the image using the stars in the psfcoords.lis file  
-2. finds all the stars in the image it can by convolving gaussians with the fwhm you specified  
-3. does some intermediary crap like aperture photometry and generating a PSF from the image  
-4. does PSF photometry on *all* the stars it is able to accurately fit a psf to. This can take a few iterations on the image (usually about 10) as the underlying program, ALLSTAR, simultaneously fits the stars it finds, removes the stars whose fits converged from the image, then goes through the image again. This helps deal with blended stars etc.  
+2. finds all the stars in the image it can by convolving gaussians characterized by fwhm you specified, with the image data, and save their x,y pixel coordinates  
+3. generates a PSF from 20 stars it found in the image  
+4. does PSF photometry on *all* the stars it is able to accurately fit the psf from step 3 to. This can take a few iterations on the image (usually about 10) as the underlying program, ALLSTAR, simultaneously fits the stars it finds, removes the stars whose fits converged from the image, then goes through the image again. This helps deal with blended stars etc.  
 5. finally, it looks up the stars whose coordinates you specified in the photcoords.lis file, extracts their photometry data, and stores it.
 
 ![daophot is preparing to run](https://github.com/ih64/XRB-phot/blob/master/tutorial_images/daophot.png)
 
 ![psf photometry is being run by the program allstar](https://github.com/ih64/XRB-phot/blob/master/tutorial_images/allstar.png)
 
-when the program finishes iterating over every image, it returns a pandas data frame to that contains one row for every image it was able to reduce. the columns will be for information on the image, like observation date and airmass, as well as data from the psf photometry, like the magnitude and sky brightness for each star in the photcoords.lis file, and meta data like the chi square for the psf fit for these stars as well.
-
-This data is also saved to disk in your current working directory as 'photdf.csv.' 
+when the program finishes iterating over every image, it returns a pandas data frame to that contains one row for every image it was able to reduce. the columns will be for information on the image, like observation date and airmass, as well as data from the psf photometry, like the magnitude and sky brightness for each star in the photcoords.lis file, and meta data like the chi square for the psf fit for these stars as well. This data is also saved to disk in your current working directory as 'photdf.csv.' We will talk more about how to work with the padas dataframe later on
 
