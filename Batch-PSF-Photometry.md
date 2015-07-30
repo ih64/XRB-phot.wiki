@@ -37,29 +37,30 @@ import glob
 cd /net/xrb-archive/PROGRAMS
 import xrbOpticalReduction
 cd ../AqlX-1/fitsimages/R_aling/
-filelist=sorted(glob.glob('*.fits')
+filelist=sorted(glob.glob('*.fits'))
 xrbOpticalReduction.makePSFPhotDF(filelist)
 ```
 
-lets talk about what each of these steps means. the first line imports a module called 'glob'. this module is useful listing files the way you would with linux/unix syntax, and stores them in a python list. 
-the second and third line bring us to the PROGRAMS directory so we can import the python programs that helps do PSF photometry.
-The fourth line brings us to the directory where the aligned .fits files we want to do psf photometry live
-the fifth line makes a sorted python list, which contains all the fits file names.
-Finally, the last line executes the program which will do the psf photometry.
+lets talk about what each of these steps means, line by line.
 
-After you execute this command, you will notice the IRAF graphics terminal will pop up and show you some stuff about the image the program is currently reducing. It isn't particularly important. In fact, I tried to turn it off, but to no avail. If you want to amuse yourself you can look at this window as the program iterates from image to image, to check that the FWHM is coming out to reasonable numbers. 
+1. import a module called 'glob'. this module is useful listing files the way you would with linux/unix syntax, and stores them in a python list. 
+2. cd to the PROGRAMS directory.
+3. once in the PROGRAMS directory ,import the python programs that helps do PSF photometry.
+4. cd to the directory where the aligned *.fits files we want to do psf photometry live.
+5. make a sorted python list, which contains all the fits file names.
+6. finally, execute the program which will do the psf photometry.
+
+After you execute this command, you will notice the IRAF graphics terminal will pop up and show you some stuff about the image the program is currently reducing. It isn't particularly important. In fact, I tried to turn it off, but to no avail. If you want to amuse yourself you can look at this window as the program iterates from image to image, to check that the FWHM is coming out to reasonable numbers. If you consistently see very high numbers (I'd say > 7 pixels) even in Chilean-summer months, You might want to stop the program by doing Ctrl+C a bunch of times, pick new PSF stars, and try again.
 
 ![IRAF graphics terminal showing avg fwhm](https://github.com/ih64/XRB-phot/blob/master/tutorial_images/avgpsf.png)
 
-Back in your terminal, you will notice a whole bunch of crap happening. The upshot of this all, is that for every image specified in the variable 'filelist', the program does the following. 
+Back in your terminal, you will notice a whole bunch of activity. The upshot of this all, is that for every image specified in the variable 'filelist', the program does the following. 
 
 1. measures the average fwhm of the image using the stars in the psfcoords.lis file  
-2. finds all the stars in the image it can by convolving gaussians characterized by fwhm you specified, with the image data, and save their x,y pixel coordinates  
+2. finds all the stars in the image it can and remembers their pixel coordinates by convolving gaussians characterized by fwhm you specified with the image data.
 3. generates a PSF from 20 stars it found in the image  
 4. does PSF photometry on *all* the stars it is able to accurately fit the psf from step 3 to. This can take a few iterations on the image (usually about 10) as the underlying program, ALLSTAR, simultaneously fits the stars it finds, removes the stars whose fits converged from the image, then goes through the image again. This helps deal with blended stars etc.  
-5. finally, it looks up the stars whose coordinates you specified in the photcoords.lis file, extracts their photometry data, and stores it.
-
-![daophot is preparing to run](https://github.com/ih64/XRB-phot/blob/master/tutorial_images/daophot.png)
+5. finally, it looks up the stars whose coordinates you specified in the photcoords.lis file, from the .als file ALLSTAR produced, extracts their photometry data, and stores it.
 
 ![psf photometry is being run by the program allstar](https://github.com/ih64/XRB-phot/blob/master/tutorial_images/allstar.png)
 
