@@ -1,6 +1,8 @@
 #Mining .als Files
 
-For every rccdYYMMDD.xxxx.align.fits image that was successfully processed by daophot and allstar, an sister file rccdYYMMDD.xxxx.align.fits.als is created. The .als file is an ascii file which contains photometry data for every point source that was identified. The first two lines of the als file contain information about the parameters allstar used (fwhm, low pixel value threshold, etc). The third line is blank, and all preceding lines there after contain information for each fitted star.  For each fitted star it lists a running ID number, x, y, magnitude, error, local sky value, number of fitting iterations, chi, and "sharp".
+For every rccdYYMMDD.xxxx.align.fits image that was successfully processed by daophot and allstar, an sister file rccdYYMMDD.xxxx.align.fits.als is created. The .als file is an ascii file which contains photometry data for every point source that was identified. The first two lines of the als file contain information about the parameters allstar used (fwhm, low pixel value threshold, etc). The third line is blank, and all preceding lines there after contain information for each fitted star.  For each fitted star it lists a running ID number, x pixel coordinate, y pixel coordinate, magnitude, error, local sky value, number of fitting iterations, chi, and "sharp".
+
+![first ten lines of a typical .als file](https://github.com/ih64/XRB-phot/blob/master/tutorial_images/head_als.png)
 
 In this page, we will discuss how to read through the .als files and extract photometry data for particular sources we are interested in, like the X-Ray Binary and comparison stars.
 
@@ -8,8 +10,7 @@ In this page, we will discuss how to read through the .als files and extract pho
 
 If you recall, in past steps we took great care to align all the images to a common pixel coordinate system. This will pay off big time here. To find the stars we are interested in, in all of the .als files, we need only to identify its x,y pixel coordinates in one of the aligned images. since all of the images are aligned, these coordinates will specify the position of the star in *every aligned image*. 
 
-to make the coordinate list for photometry, you might do something like this.
-start up xgterm, ds9, and IRAF. Then type 
+Creating the coordinate list is described in length in the previous section. However, I will give a brief run down here for completeness. First, start up xgterm, ds9, and IRAF. Then in your xgterm which is running IRAF, type 
 
 ```
 ecl> imexamine rccdYYMMDD.xxxx.align.fits > photcoords.lis
@@ -27,12 +28,14 @@ import xrbOpticalReduction
 import glob
 ```
 
-now change directory to the place where the .als files live and the photcoords.lis file lives, and take note of the filter of the data you are reducing. a typical command sequence to crate an I band photometry data frame is listed below.
+now change directory to the place where the .als files live and the photcoords.lis file lives, and take note of the filter of the data you are reducing. a typical command sequence to crate an R band photometry data frame for AqlX-1 is listed below.
 
 ```python
+cd /net/xrb-archive/usb-data/AqlX-1/fitsimages/R_aligned/
 filelist=sorted(glob.glob('*.als'))
-photdf=xrbOpticalReduction.mineALS(filelist,'I',photcoords='photcoords.lis',pickle=True,csv=True)
+photdf=xrbOpticalReduction.mineALS(filelist,'R',photcoords='photcoords.lis',pickle=True,csv=True)
 ```
+This is of course assuming the .als files are in the directory /net/xrb-archive/usb-data/AqlX-1/fitsimages/R_aligned/.
 
 In the above sequence, we first create a file listing of all the *.als files in the current working directory. Then we execute the mineALS function, which iterates over every als file and extracts photometry data for the stars specified in photcoords.lis.
 
