@@ -46,15 +46,20 @@ this will ensure you are not in the directory /media/, and will ensure you don't
 
 ## Organization by Object
 
-Under /net/xrb-archive/usb-data/ you will find directories named after targets. These have all the optical fits images I could find for that target (from the hard drives *and* cds). All of these directories have the following substructure
+Under /net/xrb-archive/usb-data/ you will find directories named after targets. These have all the optical fits images I could find for that target (from the hard drives *and* cds). All of these directories have the following substructure (using GX339-4 as an example)
 
-+Target  
------+B   
------+B_aligned   
------+V  
------+V_aligned  
------+I  
------+I_aligned  
+GX339-4/
+* fitsimages/  
+  * B/   
+  * B_aligned/   
+  * V/  
+  * V_aligned/  
+  * I/  
+  * I_aligned/
+* photometry  
+  * B_aligned/   
+  * V_aligned/  
+  * I_aligned/
 
 The fits images are subdivided by what filter they were observed in. The data pulled off from disks or cds is are in the B,V, and I filters. the {B,V,I}_align directories contain versions of the images in the {B,V,I} directories that have been aligned to a common coordinate system. More on that later.
 
