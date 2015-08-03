@@ -16,7 +16,7 @@ Creating the coordinate list is described in length in the previous section. How
 ecl> imexamine rccdYYMMDD.xxxx.align.fits > photcoords.lis
 ```
 
-to display the image in ds9. your cursor will turn to a blinking black disk. hover your cursor over the xrb in the field, and press 'x'. repeat for the rest of the stars in the field your are interested in. once you are done press 'q' on your keyboard. if you look in your current working directory, you should find the ascii file 'photcoords.lis'. open it up in a text editor and have a look to ensure the x and y coordinates are in the first and second column. additionally, ensure there is no other junk in the header of the file. sometimes you will see a line with "z1=, z2=" if you clicked in the image when you had imexamine running. delete this line and save the the file.
+to display the image in ds9. your cursor will turn to a blinking black disk. hover your cursor over the xrb in the field, and press 'x'. repeat for the rest of the stars in the field your are interested in. once you are done press 'q' on your keyboard. if you look in your current working directory, you should find the ascii file 'photcoords.lis'. open it up in a text editor and have a look to ensure the x and y coordinates are in the first and second column. additionally, ensure there is no other junk in the header of the file. sometimes you will see a line with "z1=, z2=". Delete this line and save the the file.
 
 if you need to, copy a version of photcoords.lis to the directory where the .als files are currently stored.
 
