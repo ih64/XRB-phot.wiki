@@ -31,6 +31,8 @@ cl> imexamine rccdyymmdd.seqnum.fits
 
 your mouse cursor will turn into a blinking black disk. hover the cursor in ds9 over a star, and press 'r' on your keyboard. A graphics terminal will open up showing a radial profile, and in the bottom right corner of the graphics terminal you will see three numbers. These three numbers are measures of the fwhm in units of pixels, done with three different algorithms. If the fwhm is around 3.2 or lower, you are probably good to go. 
 
+![radial profile with FWHM values indicated in lower right](https://github.com/ih64/XRB-phot/blob/master/tutorial_images/radial_profile.png)
+
 Now you are ready to align the images. For the sake of argument, lets suppose you looked at the image named 'rccd.myimage.fits', which was taken in the I band, and thought it would work well as the reference image. Back in your Ipython terminal, do the following commands to align the other I band images to this one.
 
 ```python
