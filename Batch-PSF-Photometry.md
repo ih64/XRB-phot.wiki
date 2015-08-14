@@ -34,9 +34,9 @@ First, start up IPython. Then follow along with the steps below. The example bel
 
 ```python
 import glob
-cd /net/xrb-archive/PROGRAMS
+cd /net/xrb-archive/usb-data/PROGRAMS
 import xrbOpticalReduction
-cd ../AqlX-1/fitsimages/R_aling/
+cd ../AqlX-1/fitsimages/R_align/
 filelist=sorted(glob.glob('*.fits'))
 xrbOpticalReduction.makePSFPhotDF(filelist)
 ```
